@@ -1,0 +1,1147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F5F5F5;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: grid-template-columns 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-content.panel-visible {
+    grid-template-columns: 2fr 1fr;
+}
+
+.map-container {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    min-height: 100vh;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Header de la feria */
+.header-feria {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 15px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1001;
+    text-align: center;
+    min-width: 300px;
+    border-top: 4px solid #7BB662;
+}
+
+.header-feria h1 {
+    color: #7BB662;
+    font-size: 1.5em;
+    margin: 0 0 5px 0;
+}
+
+.header-feria p {
+    color: #4A4A48;
+    font-size: 0.9em;
+    margin: 0;
+}
+
+/* Estadísticas de la feria */
+.estadisticas-feria {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #F6E27F;
+    padding: 15px 25px;
+    border-radius: 8px;
+}
+
+.stat-numero {
+    font-size: 2em;
+    font-weight: bold;
+    color: #D9822B;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.85em;
+    color: #4A4A48;
+    margin-top: 5px;
+}
+
+/* Mover controles de zoom de Leaflet hacia abajo */
+.leaflet-top.leaflet-left {
+    top: 80px !important;
+}
+
+/* Botón volver */
+.boton-volver {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: white;
+    color: #7BB662;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    font-size: 0.9em;
+    font-weight: bold;
+    z-index: 1001;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 2px solid transparent;
+}
+
+.boton-volver:hover {
+    background: #7BB662;
+    color: white;
+    transform: scale(1.05);
+    border-color: #D9822B;
+}
+
+/* Botón modo nocturno */
+.boton-nocturno {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    color: #4A4A48;
+    border: 2px solid #7BB662;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    z-index: 1001;
+    transition: all 0.3s ease;
+}
+
+.boton-nocturno:hover {
+    background: #7BB662;
+    color: white;
+    transform: scale(1.05);
+}
+
+.boton-nocturno.activo {
+    background: #2c3e50;
+    color: white;
+    border-color: #34495e;
+}
+
+.boton-nocturno.activo:hover {
+    background: #34495e;
+}
+
+/* Botón de ubicación */
+.boton-ubicacion {
+    position: absolute;
+    top: 10px;
+    right: 178px;
+    background: white;
+    color: #4A4A48;
+    border: 2px solid #4285f4;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    z-index: 1001;
+    transition: all 0.3s ease;
+}
+
+.boton-ubicacion:hover {
+    background: #4285f4;
+    color: white;
+    transform: scale(1.05);
+}
+
+.boton-ubicacion.activo {
+    background: #4285f4;
+    color: white;
+    border-color: #1a73e8;
+}
+
+.boton-ubicacion.activo:hover {
+    background: #1a73e8;
+}
+
+/* Botón Cómo ir (en páginas de ferias) */
+.boton-como-ir {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #4A4A48;
+    border: 2px solid #7BB662;
+}
+
+.boton-como-ir:hover {
+    background: #7BB662;
+    color: white;
+}
+
+/* Cartel de activar ubicación */
+.cartel-ubicacion {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1002;
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.cartel-ubicacion-contenido {
+    background: linear-gradient(135deg, #4285f4 0%, #1a73e8 100%);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(66, 133, 244, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.cartel-ubicacion-icono {
+    font-size: 1.3em;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.cartel-ubicacion-texto {
+    font-size: 0.95em;
+}
+
+.cartel-ubicacion-cerrar {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 5px;
+    transition: background 0.2s;
+}
+
+.cartel-ubicacion-cerrar:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Marcador de usuario en el mapa */
+.marcador-usuario {
+    position: relative;
+}
+
+.punto-usuario {
+    width: 14px;
+    height: 14px;
+    background: #4285f4;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pulso {
+    width: 30px;
+    height: 30px;
+    background: rgba(66, 133, 244, 0.3);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulsar 2s ease-out infinite;
+}
+
+@keyframes pulsar {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+
+/* Botones de información de ferias (Ofertas y Recomendaciones) */
+.botones-info-ferias {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    gap: 8px;
+    z-index: 1001;
+}
+
+.boton-info-feria {
+    background: white;
+    color: #4A4A48;
+    border: 2px solid #7BB662;
+    padding: 8px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.boton-info-feria:hover {
+    background: #7BB662;
+    color: white;
+    transform: scale(1.05);
+}
+
+.boton-info-feria.activo {
+    background: #D9822B;
+    color: white;
+    border-color: #D9822B;
+}
+
+.boton-info-feria.activo:hover {
+    background: #c67520;
+}
+
+/* Marcadores de información en el mapa */
+.marcador-info-feria {
+    background: transparent;
+    border: none;
+}
+
+.marcador-contenido {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    white-space: nowrap;
+}
+
+.marcador-icono {
+    font-size: 1em;
+}
+
+.marcador-numero {
+    font-size: 1.1em;
+}
+
+.marcador-texto {
+    font-size: 0.9em;
+}
+
+/* Marcadores de cartel con emoji */
+.marcador-cartel-emoji {
+    background: transparent;
+    border: none;
+}
+
+.cartel-emoji {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.cartel-emoji.izq {
+    flex-direction: row;
+}
+
+.cartel-emoji.der {
+    flex-direction: row-reverse;
+}
+
+.cartel-contenido {
+    background: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #7BB662;
+}
+
+.cartel-emoji.oferta .cartel-contenido {
+    border-color: #e74c3c;
+    width: auto;
+    height: auto;
+    border-radius: 25px;
+    padding: 8px 12px;
+    gap: 5px;
+}
+
+.texto-oferta {
+    font-size: 0.5em;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+.cartel-flecha {
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+
+.cartel-flecha.flecha-derecha {
+    border-width: 6px 0 6px 8px;
+    border-color: transparent transparent transparent white;
+    filter: drop-shadow(1px 0 1px rgba(0,0,0,0.15));
+}
+
+.cartel-flecha.flecha-izquierda {
+    border-width: 6px 8px 6px 0;
+    border-color: transparent white transparent transparent;
+    filter: drop-shadow(-1px 0 1px rgba(0,0,0,0.15));
+}
+
+/* Barra lateral de información */
+.barra-info-toggle {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background: white;
+    color: #7BB662;
+    padding: 20px 8px;
+    border-radius: 8px 0 0 8px;
+    box-shadow: -3px 0 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    z-index: 1002;
+    transition: right 0.3s ease, background 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 40px;
+    border-left: 3px solid #D9822B;
+}
+
+.barra-info-toggle:hover {
+    background: #7BB662;
+    color: white;
+}
+
+.main-content.panel-visible .barra-info-toggle {
+    right: 33%;
+}
+
+.flecha-barra {
+    font-size: 1em;
+    line-height: 1;
+}
+
+.texto-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 0.7em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Leyenda de categorías */
+.leyenda-flotante {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    z-index: 1001;
+    min-width: 160px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-top: 3px solid #7BB662;
+}
+
+.leyenda-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.leyenda-header:hover {
+    opacity: 0.8;
+}
+
+.leyenda-flotante h3 {
+    color: #7BB662;
+    margin: 0;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.flecha-toggle {
+    color: #D9822B;
+    font-size: 1.2em;
+    transition: transform 0.3s ease;
+}
+
+.leyenda-contenido {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                opacity 0.5s ease,
+                transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 0;
+}
+
+.leyenda-contenido.abierto {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px solid #F6E27F;
+}
+
+.leyenda-item-flotante {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.leyenda-item-flotante:hover {
+    background-color: #F6E27F;
+}
+
+.leyenda-item-flotante.active {
+    background-color: #7BB662;
+    color: white;
+    font-weight: bold;
+}
+
+.leyenda-item-flotante:last-child {
+    margin-bottom: 0;
+}
+
+.color-box-flotante {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid #999;
+    flex-shrink: 0;
+}
+
+/* Panel de información lateral */
+.info-panel {
+    background: white;
+    padding: 15px;
+    box-shadow: -4px 0 6px rgba(0,0,0,0.1);
+    height: 100%;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 10;
+    pointer-events: none;
+    display: none;
+}
+
+.info-panel.visible {
+    display: block;
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+    border-bottom: 3px solid #7BB662;
+    margin-bottom: 15px;
+}
+
+.info-panel h2 {
+    color: #7BB662;
+    margin: 0;
+    font-size: 1.3em;
+}
+
+.info-contenido {
+    overflow-y: auto;
+    max-height: calc(100vh - 80px);
+    padding: 0 10px;
+}
+
+.info-contenido.abierto {
+    display: block;
+}
+
+#feria-info {
+    padding: 0 10px;
+}
+
+.info-panel h3 {
+    color: #D9822B;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.info-panel h4 {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.categoria-principal {
+    background: #F6E27F;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 15px 0;
+    font-size: 1.1em;
+    color: #4A4A48;
+}
+
+.negocios-section {
+    background: #FFF9E6;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #D9822B;
+}
+
+.negocios-section h5 {
+    color: #D9822B;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.negocio-item {
+    background: white;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-left: 3px solid #7BB662;
+}
+
+.negocio-item:last-child {
+    margin-bottom: 0;
+}
+
+.negocio-item h6 {
+    color: #4A4A48;
+    margin-bottom: 8px;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.negocio-desc {
+    color: #4A4A48;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.negocio-especialidad {
+    color: #D9822B;
+    font-size: 0.85em;
+    margin: 0;
+}
+
+.categoria-resumen {
+    margin-top: 20px;
+}
+
+.resumen-item {
+    background: #F9F9F9;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-left: 4px solid;
+}
+
+.categoria-stats {
+    background: #E8F5E9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    text-align: center;
+    border: 2px solid #7BB662;
+}
+
+.categoria-stats p {
+    margin: 0;
+    font-size: 1.1em;
+    color: #4A4A48;
+}
+
+/* Botón ir a feria */
+.boton-ir-feria {
+    display: block;
+    background: linear-gradient(135deg, #7BB662, #5a9a47);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1em;
+    margin-top: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(123, 182, 98, 0.3);
+}
+
+.boton-ir-feria:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(123, 182, 98, 0.4);
+}
+
+/* Botón conocer ofertas/recomendaciones */
+.boton-conocer-info {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #67723a, #4a5229);
+    color: white;
+    border: none;
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1em;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(103, 114, 58, 0.3);
+}
+
+.boton-conocer-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(103, 114, 58, 0.4);
+}
+
+/* Botón conocer en popup del mapa */
+.boton-conocer-popup {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #67723a, #4a5229);
+    color: white;
+    border: none;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.85em;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boton-conocer-popup:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(103, 114, 58, 0.4);
+}
+
+.popup-ofertas,
+.popup-recomendaciones {
+    text-align: center;
+    min-width: 150px;
+}
+
+.feria-dia {
+    color: #7BB662;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.estadisticas-feria {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 15px 25px;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.stat-numero {
+    display: block;
+    font-size: 2em;
+    font-weight: bold;
+    color: #7BB662;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.productos-section h5 {
+    color: #7BB662;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.categoria-section {
+    background: #F9F9F9;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #7BB662;
+}
+
+.categoria-section h5 {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.categoria-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.categoria-section li {
+    padding: 5px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.categoria-section li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #7BB662;
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-content.panel-visible {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 80%;
+        z-index: 2000;
+    }
+    
+    .header-feria {
+        top: 70px;
+        min-width: 250px;
+        padding: 12px 20px;
+    }
+    
+    .header-feria h1 {
+        font-size: 1.2em;
+    }
+    
+    .header-feria p {
+        font-size: 0.8em;
+    }
+
+    .botones-info-ferias {
+        bottom: 10px;
+        right: 10px;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .boton-info-feria {
+        padding: 6px 10px;
+        font-size: 0.8em;
+    }
+}
+
+/* Modal Login Requerido en Mapa */
+.modal-overlay-mapa {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay-mapa.visible {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-contenido-mapa {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-overlay-mapa.visible .modal-contenido-mapa {
+    transform: scale(1);
+}
+
+.modal-cerrar-mapa {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-cerrar-mapa:hover {
+    color: #333;
+}
+
+.modal-login-icono {
+    font-size: 4em;
+    margin-bottom: 15px;
+}
+
+.modal-contenido-mapa h2 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.modal-contenido-mapa p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.modal-login-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-modal-login {
+    background: linear-gradient(135deg, #7BB662, #5a9a47);
+    color: white;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1em;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-modal-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(123, 182, 98, 0.4);
+}
+
+.btn-modal-registro {
+    background: white;
+    color: #7BB662;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1em;
+    border: 2px solid #7BB662;
+    transition: background 0.2s;
+}
+
+.btn-modal-registro:hover {
+    background: #f0f9ed;
+}
+
+/* Filtro por días */
+.filtro-dias-container {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1001;
+}
+
+.boton-filtro-dias {
+    background: white;
+    color: #4A4A48;
+    border: 2px solid #7BB662;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.boton-filtro-dias:hover {
+    background: #7BB662;
+    color: white;
+}
+
+.boton-filtro-dias.activo {
+    background: #7BB662;
+    color: white;
+}
+
+.filtro-dias-panel {
+    position: absolute;
+    bottom: 55px;
+    left: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    padding: 8px 0;
+    min-width: 150px;
+    display: none;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.filtro-dias-panel.visible {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.filtro-dia-item {
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    font-size: 0.9em;
+}
+
+.filtro-dia-item:hover {
+    background: #f5f5f5;
+}
+
+.filtro-dia-item.active {
+    background: #7BB662;
+    color: white;
+    font-weight: bold;
+}
+
+/* Responsive filtro días */
+@media (max-width: 768px) {
+    .filtro-dias-container {
+        bottom: 15px;
+        left: 15px;
+    }
+
+    .boton-filtro-dias {
+        padding: 10px 14px;
+        font-size: 0.85em;
+    }
+
+    .filtro-dias-panel {
+        min-width: 130px;
+    }
+
+    .filtro-dia-item {
+        padding: 8px 14px;
+        font-size: 0.85em;
+    }
+}
